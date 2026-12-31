@@ -1006,8 +1006,8 @@ addEventListener('online',sync);
 theme(load('dark',false));render();
 kv('readonly',s=>s.get('lib')).then(v=>{if(v&&API){lib=v;render()}}).catch(()=>{}).then(()=>openWanted()).then(sync).then(()=>openWanted(true));
 // A shared /p/id link arrives here as ?p=id through 404.html
-function openWanted(last){const id=new URLSearchParams(location.search).get('p');if(!id)return;const d=lib.find(x=>x.id===id&&x.status==='published');
- if(!d&&!last)return;history.replaceState(null,'',location.pathname);d?open(d):toast('Sorry, that teaching is no longer here.')}
+function openWanted(last){const id=new URLSearchParams(location.search).get('p');if(!id)return;const d=lib.find(x=>(x.id===id||slug(x.title)===id)&&x.status==='published');
+if(!d&&!last)return;history.replaceState(null,'',location.pathname);d?open(d):toast('Sorry, that teaching is no longer here.')}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 $('apps').append(...appButtons());
 </script></body></html>
