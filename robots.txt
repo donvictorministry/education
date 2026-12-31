@@ -1,0 +1,8 @@
+# COPYRIGHT (c) 2026 Rev. Dr. Chris Johnson, Ph.D. - Chris Ministries Online Community (CEAM).
+# ALL RIGHTS RESERVED. PROPRIETARY AND CONFIDENTIAL.
+# WARNING: No part of this software or its teachings may be copied, cloned, modified,
+# hosted, shared as source, sold or republished without the owner's written permission.
+# Unauthorised use may lead to legal action.
+User-agent: *
+Allow: /
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
