@@ -5,9 +5,9 @@ WARNING: No part of this software or its teachings may be copied, cloned, modifi
 hosted, shared as source, sold or republished without the owner's written permission.
 Unauthorised use may lead to legal action.
 */
-const SHELL='shell-v2',MEDIA='media-v1';
+const SHELL='shell-v4',MEDIA='media-v1';
 
-const FILES=['./','index.html','manifest.json'];
+const FILES=['./','index.html','dvg.png','manifest.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==SHELL&&n!==MEDIA).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{
